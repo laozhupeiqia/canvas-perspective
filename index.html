@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>3D Projection - One Formula</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #101010;
+            font-family: monospace;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        canvas {
+            display: block;
+            border: 1px solid #333;
+        }
+        #panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            min-width: 140px;
+        }
+        #panel .label {
+            color: #50FF50;
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+        #panel button {
+            background: #101010;
+            border: 1px solid #333;
+            color: #888;
+            font-family: monospace;
+            font-size: 13px;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 3px;
+            transition: all 0.15s;
+        }
+        #panel button:hover {
+            border-color: #50FF50;
+            color: #50FF50;
+        }
+        #panel button.active {
+            border-color: #50FF50;
+            color: #50FF50;
+            background: #1a2a1a;
+        }
+        #formula {
+            color: #50FF50;
+            font-size: 11px;
+            opacity: 0.5;
+            text-align: center;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="game"></canvas>
+        <div id="panel">
+            <div class="label">MODEL</div>
+            <button id="btnCube" onclick="selectModel(0)">Cube</button>
+            <button id="btnPyramid" onclick="selectModel(1)" class="active">Pyramid</button>
+            <button id="btnSphere" onclick="selectModel(3)">Sphere</button>
+            <button id="btnPenguin" onclick="selectModel(2)">Penguin</button>
+            <div id="formula">x/z &nbsp; y/z</div>
+        </div>
+    </div>
+
+    <script src="js/cube.js"></script>
+    <script src="js/pyramid.js"></script>
+    <script src="js/sphere.js"></script>
+    <script src="js/penguin_model.js"></script>
+    <script src="js/renderer.js"></script>
+
+</body>
+</html>
